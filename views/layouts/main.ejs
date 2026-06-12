@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Dashboard Monitoring BPJS</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <i class="fas fa-heartbeat"></i>
+        <span>BPJS Monitor</span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-item <%= activePage === 'dashboard' ? 'active' : '' %>">
+        <i class="fas fa-th-large"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="/logs" class="nav-item <%= activePage === 'logs' ? 'active' : '' %>">
+        <i class="fas fa-history"></i>
+        <span>Log Monitoring</span>
+      </a>
+      <a href="/settings" class="nav-item <%= activePage === 'settings' ? 'active' : '' %>">
+        <i class="fas fa-cog"></i>
+        <span>Pengaturan</span>
+      </a>
+      <div class="nav-divider"></div>
+      <div class="nav-section-title">API Services</div>
+      <% if (typeof apis !== 'undefined' && apis) { %>
+        <% apis.forEach(function(api) { %>
+          <a href="/api-detail/<%= api.id %>" class="nav-item nav-api-item" data-api-id="<%= api.id %>">
+            <span class="status-dot" id="nav-dot-<%= api.id %>"></span>
+            <span><%= api.name %></span>
+          </a>
+        <% }); %>
+      <% } %>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="server-time">
+        <i class="fas fa-clock"></i>
+        <span id="currentTime"><%= new Date().toLocaleString('id-ID') %></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== OVERLAY ===== -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="hamburger" id="hamburgerBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="topbar-title">
+        <h1><%= title %></h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-sm btn-primary" id="refreshBtn" onclick="triggerCheck()">
+          <i class="fas fa-sync-alt"></i> Check Now
+        </button>
+        <div class="topbar-status" id="topbarStatus">
+          <span class="status-badge" id="connectionStatus">
+            <i class="fas fa-circle"></i> Connected
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="content-area">
+      <%- body -%>
+    </div>
+  </main>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script>
+    // Sidebar toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      const hamburger = document.getElementById('hamburgerBtn');
+      const toggle = document.getElementById('sidebarToggle');
+
+      function toggleSidebar() {
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+      }
+
+      hamburger?.addEventListener('click', toggleSidebar);
+      toggle?.addEventListener('click', toggleSidebar);
+      overlay?.addEventListener('click', toggleSidebar);
+    });
+  </script>
+</body>
+</html>

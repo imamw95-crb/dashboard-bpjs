@@ -1,0 +1,122 @@
+<!-- ===== FILTERS ===== -->
+<section class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-filter"></i> Filter Log</h3>
+    <div class="card-actions">
+      <button class="btn btn-sm btn-danger" onclick="clearLogs()">
+        <i class="fas fa-trash"></i> Hapus Semua Log
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label for="filterApi">API</label>
+        <select id="filterApi" class="form-select">
+          <option value="">Semua API</option>
+          <% if (typeof apis !== 'undefined' && apis) { %>
+            <% apis.forEach(function(api) { %>
+              <option value="<%= api.id %>"><%= api.name %></option>
+            <% }); %>
+          <% } %>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterStatus">Status</label>
+        <select id="filterStatus" class="form-select">
+          <option value="">Semua Status</option>
+          <option value="UP">UP</option>
+          <option value="DOWN">DOWN</option>
+          <option value="TIMEOUT">TIMEOUT</option>
+          <option value="DEGRADED">DEGRADED</option>
+          <option value="ERROR">ERROR</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterStart">Dari Tanggal</label>
+        <input type="date" id="filterStart" class="form-input">
+      </div>
+      <div class="filter-group">
+        <label for="filterEnd">Sampai Tanggal</label>
+        <input type="date" id="filterEnd" class="form-input">
+      </div>
+      <div class="filter-group filter-actions">
+        <label>&nbsp;</label>
+        <div>
+          <button class="btn btn-primary" onclick="applyFilters()">
+            <i class="fas fa-search"></i> Terapkan
+          </button>
+          <button class="btn btn-outline" onclick="resetFilters()">
+            <i class="fas fa-undo"></i> Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPORT BUTTONS ===== -->
+<section class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-download"></i> Export Laporan</h3>
+  </div>
+  <div class="card-body">
+    <div class="export-buttons">
+      <a href="/reports/excel" class="btn btn-success">
+        <i class="fas fa-file-excel"></i> Export Excel
+      </a>
+      <a href="/reports/csv" class="btn btn-info">
+        <i class="fas fa-file-csv"></i> Export CSV
+      </a>
+      <a href="/reports/uptime-csv" class="btn btn-warning">
+        <i class="fas fa-chart-bar"></i> Export Uptime CSV
+      </a>
+      <a href="/reports/history-json" class="btn btn-secondary">
+        <i class="fas fa-file-code"></i> Export History JSON
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOGS TABLE ===== -->
+<section class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-list"></i> Data Log</h3>
+    <span class="badge badge-primary" id="logCount">0 logs</span>
+  </div>
+  <div class="card-body">
+    <div class="table-container">
+      <table class="table" id="logsTable">
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>API</th>
+            <th>Endpoint</th>
+            <th>Method</th>
+            <th>Status</th>
+            <th>Response Time</th>
+            <th>Status Code</th>
+            <th>Error</th>
+          </tr>
+        </thead>
+        <tbody id="logsBody">
+          <tr>
+            <td colspan="8" class="text-center">Memuat data...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination" id="logsPagination">
+      <!-- Akan diisi JavaScript -->
+    </div>
+  </div>
+</section>
+
+<script>
+  let currentPage = 1;
+  const pageSize = 50;
+
+  document.addEventListener('DOMContentLoaded', function() {
+    loadLogs();
+  });
+</script>

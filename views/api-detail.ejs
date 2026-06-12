@@ -1,0 +1,103 @@
+<!-- ===== API DETAIL HEADER ===== -->
+<section class="api-detail-header" id="apiDetailHeader">
+  <div class="loading-spinner">
+    <i class="fas fa-spinner fa-spin"></i> Memuat data...
+  </div>
+</section>
+
+<!-- ===== UPTIME CHART ===== -->
+<section class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-chart-line"></i> Response Time History</h3>
+  </div>
+  <div class="card-body">
+    <div class="chart-container">
+      <canvas id="detailChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ROW ===== -->
+<section class="stats-grid stats-grid-3" id="detailStats">
+  <div class="stat-card stat-card-up">
+    <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+    <div class="stat-info">
+      <span class="stat-label">Uptime (Overall)</span>
+      <span class="stat-value" id="detailUptimeOverall">-</span>
+    </div>
+  </div>
+  <div class="stat-card stat-card-response">
+    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+    <div class="stat-info">
+      <span class="stat-label">Uptime (24 Jam)</span>
+      <span class="stat-value" id="detailUptime24h">-</span>
+    </div>
+  </div>
+  <div class="stat-card stat-card-total">
+    <div class="stat-icon"><i class="fas fa-tachometer-alt"></i></div>
+    <div class="stat-info">
+      <span class="stat-label">Avg Response</span>
+      <span class="stat-value" id="detailAvgResponse">-</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENDPOINTS ===== -->
+<section class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-code-branch"></i> Endpoints</h3>
+  </div>
+  <div class="card-body">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Endpoint</th>
+            <th>Method</th>
+            <th>Deskripsi</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="endpointsBody">
+          <tr>
+            <td colspan="4" class="text-center">Memuat data...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RECENT LOGS ===== -->
+<section class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-stream"></i> Log Terbaru</h3>
+  </div>
+  <div class="card-body">
+    <div class="table-container">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>Status</th>
+            <th>Response Time</th>
+            <th>Status Code</th>
+            <th>Error</th>
+          </tr>
+        </thead>
+        <tbody id="detailLogsBody">
+          <tr>
+            <td colspan="5" class="text-center">Memuat data...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  const apiId = '<%= apiId %>';
+  document.addEventListener('DOMContentLoaded', function() {
+    loadApiDetail(apiId);
+  });
+</script>

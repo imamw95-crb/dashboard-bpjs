@@ -1,0 +1,129 @@
+<!-- ===== STATUS CARDS ===== -->
+<section class="stats-grid">
+  <div class="stat-card stat-card-total">
+    <div class="stat-icon">
+      <i class="fas fa-server"></i>
+    </div>
+    <div class="stat-info">
+      <span class="stat-label">Total API</span>
+      <span class="stat-value" id="totalApis">0</span>
+    </div>
+  </div>
+  <div class="stat-card stat-card-up">
+    <div class="stat-icon">
+      <i class="fas fa-check-circle"></i>
+    </div>
+    <div class="stat-info">
+      <span class="stat-label">Active</span>
+      <span class="stat-value" id="activeApis">0</span>
+    </div>
+  </div>
+  <div class="stat-card stat-card-down">
+    <div class="stat-icon">
+      <i class="fas fa-exclamation-circle"></i>
+    </div>
+    <div class="stat-info">
+      <span class="stat-label">Down</span>
+      <span class="stat-value" id="downApis">0</span>
+    </div>
+  </div>
+  <div class="stat-card stat-card-response">
+    <div class="stat-icon">
+      <i class="fas fa-tachometer-alt"></i>
+    </div>
+    <div class="stat-info">
+      <span class="stat-label">Avg Response</span>
+      <span class="stat-value" id="avgResponse">0 <small>ms</small></span>
+    </div>
+  </div>
+  <div class="stat-card stat-card-health">
+    <div class="stat-icon">
+      <i class="fas fa-heart"></i>
+    </div>
+    <div class="stat-info">
+      <span class="stat-label">Health Score</span>
+      <span class="stat-value" id="healthScore">0 <small>%</small></span>
+    </div>
+  </div>
+  <div class="stat-card stat-card-checks">
+    <div class="stat-icon">
+      <i class="fas fa-chart-line"></i>
+    </div>
+    <div class="stat-info">
+      <span class="stat-label">Hari Ini</span>
+      <span class="stat-value" id="checksToday">0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UPTIME CHART ===== -->
+<section class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-chart-area"></i> Uptime Overview (24 Jam Terakhir)</h3>
+    <div class="card-actions">
+      <button class="btn btn-sm btn-outline" onclick="refreshUptimeChart()">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="chart-container">
+      <canvas id="uptimeChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ===== API STATUS CARDS ===== -->
+<section class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-list"></i> Status Layanan API</h3>
+    <div class="card-actions">
+      <span class="last-check" id="lastCheckTime">Memuat...</span>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="api-grid" id="apiGrid">
+      <!-- Akan diisi oleh JavaScript -->
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i> Memuat data...
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RECENT LOGS ===== -->
+<section class="card">
+  <div class="card-header">
+    <h3><i class="fas fa-stream"></i> Log Terbaru</h3>
+    <a href="/logs" class="btn btn-sm btn-outline">
+      <i class="fas fa-external-link-alt"></i> Lihat Semua
+    </a>
+  </div>
+  <div class="card-body">
+    <div class="table-container">
+      <table class="table" id="recentLogsTable">
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>API</th>
+            <th>Endpoint</th>
+            <th>Status</th>
+            <th>Response</th>
+          </tr>
+        </thead>
+        <tbody id="recentLogsBody">
+          <tr>
+            <td colspan="5" class="text-center">Memuat data...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Inisialisasi dashboard saat halaman dimuat
+  document.addEventListener('DOMContentLoaded', function() {
+    initDashboard();
+  });
+</script>
